@@ -1,0 +1,7 @@
+# Service to manually assign a task to an AGV
+string task_id
+string agv_id
+---
+bool success
+string message
+

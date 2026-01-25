@@ -1,0 +1,9 @@
+# Service to get status of an AGV
+string agv_id
+---
+bool found
+string status
+float32 battery_level
+geometry_msgs/Pose current_pose
+string current_task_id
+
