@@ -9,7 +9,6 @@ from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 import time
 from typing import Dict
-
 from pb_dsa_algorithm.msg import AGVStatus, TaskAssignment
 from pb_dsa_algorithm.srv import GetAGVStatus
 from geometry_msgs.msg import Pose, Point, Quaternion
