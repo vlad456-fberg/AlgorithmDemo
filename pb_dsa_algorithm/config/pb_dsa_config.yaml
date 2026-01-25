@@ -1,0 +1,48 @@
+# PB-DSA Algorithm Configuration File
+
+pb_dsa:
+  # Priority time limits (in seconds)
+  priority_limits:
+    level_1: 600    # 10 minutes - Critical (medicines, blood samples, transplants)
+    level_2: 1800   # 30 minutes - High priority
+    level_3: 7200   # 2 hours - Standard deliveries
+  
+  # Task assignment parameters
+  assignment:
+    distance_weight: 40.0      # Weight for distance factor in scoring
+    battery_weight: 30.0        # Weight for battery level in scoring
+    load_weight: 20.0           # Weight for current load in scoring
+    capability_penalty: 50.0    # Penalty for missing required capabilities
+    critical_priority_boost: 0.7  # Score multiplier for critical tasks
+  
+  # Battery management
+  battery:
+    low_threshold: 20.0         # Start charging below this level (%)
+    optimal_min: 80.0           # Prefer AGVs with battery above this (%)
+    critical_threshold: 10.0    # Critical battery level (%)
+    charging_rate: 1.0          # Battery charge rate (% per 10 seconds)
+    discharge_rate_idle: 0.0    # Battery discharge when idle (% per cycle)
+    discharge_rate_busy: 0.1    # Battery discharge when busy (% per cycle)
+  
+  # Route planning
+  route_planning:
+    waypoint_interval: 5.0      # Distance between waypoints (meters)
+    obstacle_check_interval: 1.0  # Distance for obstacle checking (meters)
+    corridor_width: 2.0         # Standard corridor width (meters)
+  
+  # AGV fleet
+  fleet:
+    default_agvs: 3             # Number of demo AGVs to initialize
+    status_update_rate: 2.0     # Status update frequency (seconds)
+    battery_update_rate: 5.0    # Battery monitoring frequency (seconds)
+  
+  # Integration settings
+  integration:
+    mqtt_enabled: false         # Enable MQTT integration
+    mqtt_broker: "localhost"
+    mqtt_port: 1883
+    rest_api_enabled: false      # Enable REST API integration
+    rest_api_port: 8080
+    his_integration: false       # Hospital Information System integration
+    lis_integration: false       # Laboratory Information System integration
+

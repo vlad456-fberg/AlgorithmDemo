@@ -1,0 +1,9 @@
+# Service to get status of a task
+string task_id
+---
+bool found
+string status
+string assigned_agv_id
+time estimated_delivery_time
+string message
+
